@@ -730,10 +730,10 @@ app.slider = {
     });
   },
   create: function(data) {
-    var d, i, len, slider, slides;
+    var d, j, len, slider, slides;
     slides = "";
-    for (i = 0, len = data.length; i < len; i++) {
-      d = data[i];
+    for (j = 0, len = data.length; j < len; j++) {
+      d = data[j];
       slides += "<div class='slide'>" + d + "</div>";
     }
     slider = "<div class='slider slider-cover'>" + slides + "</div>";
@@ -931,7 +931,7 @@ app.tabs = {
 };
 
 $(document).ready(function() {
-  var component, properties;
+  var component, createBubbles, properties;
   for (component in app) {
     properties = app[component];
     if (properties.init) {
@@ -941,6 +941,38 @@ $(document).ready(function() {
   if ($('body').find('.section--projects').length > 0) {
     $('header').addClass('header--white');
   }
+  createBubbles = function() {
+    var $bubbleContainer, createBubble, i, j;
+    $bubbleContainer = $('.section__bubbles');
+    if (!$bubbleContainer.length) {
+      return;
+    }
+    createBubble = function() {
+      var $bubble, colorClass, delay, duration, left, size;
+      size = Math.random() * 6 + 3;
+      left = Math.random() * 100;
+      duration = Math.random() * 8 + 10;
+      delay = Math.random() * 2;
+      colorClass = Math.random() > 0.5 ? 'bubble--orange' : 'bubble--white';
+      $bubble = $('<div class="bubble ' + colorClass + '"></div>');
+      $bubble.css({
+        width: size + 'px',
+        height: size + 'px',
+        left: left + '%',
+        animationDuration: duration + 's',
+        animationDelay: delay + 's'
+      });
+      $bubbleContainer.append($bubble);
+      return setTimeout(function() {
+        return $bubble.remove();
+      }, (duration + delay) * 1000);
+    };
+    for (i = j = 0; j <= 15; i = ++j) {
+      setTimeout(createBubble, i * 300);
+    }
+    return setInterval(createBubble, 800);
+  };
+  createBubbles();
   $(window).scroll(function() {
     if ($(this).scrollTop() > 50) {
       return $('header').addClass('header--scrolled');
